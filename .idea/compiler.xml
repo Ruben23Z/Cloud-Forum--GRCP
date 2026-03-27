@@ -6,9 +6,9 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="grpcClient-25" />
+        <module name="grpcForumServer-25" />
         <module name="grpcContractSlides-25" />
-        <module name="grpcServerApp-25" />
+        <module name="grpcForumClient-25" />
       </profile>
     </annotationProcessing>
   </component>

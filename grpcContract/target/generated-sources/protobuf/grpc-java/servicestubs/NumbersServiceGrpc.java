@@ -4,7 +4,7 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
 
 /**
  * <pre>
- * Service contract operations 
+ * Service contract operations
  * </pre>
  */
 @javax.annotation.Generated(
@@ -234,7 +234,7 @@ public final class NumbersServiceGrpc {
 
   /**
    * <pre>
-   * Service contract operations 
+   * Service contract operations
    * </pre>
    */
   public interface AsyncService {
@@ -293,7 +293,7 @@ public final class NumbersServiceGrpc {
   /**
    * Base class for the server implementation of the service NumbersService.
    * <pre>
-   * Service contract operations 
+   * Service contract operations
    * </pre>
    */
   public static abstract class NumbersServiceImplBase
@@ -307,7 +307,7 @@ public final class NumbersServiceGrpc {
   /**
    * A stub to allow clients to do asynchronous rpc calls to service NumbersService.
    * <pre>
-   * Service contract operations 
+   * Service contract operations
    * </pre>
    */
   public static final class NumbersServiceStub
@@ -382,7 +382,7 @@ public final class NumbersServiceGrpc {
   /**
    * A stub to allow clients to do synchronous rpc calls to service NumbersService.
    * <pre>
-   * Service contract operations 
+   * Service contract operations
    * </pre>
    */
   public static final class NumbersServiceBlockingV2Stub
@@ -460,7 +460,7 @@ public final class NumbersServiceGrpc {
   /**
    * A stub to allow clients to do limited synchronous rpc calls to service NumbersService.
    * <pre>
-   * Service contract operations 
+   * Service contract operations
    * </pre>
    */
   public static final class NumbersServiceBlockingStub
@@ -512,7 +512,7 @@ public final class NumbersServiceGrpc {
   /**
    * A stub to allow clients to do ListenableFuture-style rpc calls to service NumbersService.
    * <pre>
-   * Service contract operations 
+   * Service contract operations
    * </pre>
    */
   public static final class NumbersServiceFutureStub

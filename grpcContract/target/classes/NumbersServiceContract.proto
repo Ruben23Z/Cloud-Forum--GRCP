@@ -5,7 +5,7 @@ option java_package = "servicestubs";
 
 package grpcservice; // package do proto
 
-// Service contract operations 
+// Service contract operations
 service NumbersService {
   // ping server for testing service availability
   rpc isAlive(ProtoVoid) returns (TextMessage);
@@ -40,3 +40,5 @@ message IntervalNumbers {
   int32 start = 1;
   int32 end = 2;
 }
+
+
