@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="19bafa82-e62b-43e5-8fb1-4f252b70f49f" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/GUIA_PRATICO.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/RESUMO_PARTE1.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcClientApp/assembly.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcClientApp/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcClientApp/src/main/java/grpcclientapp/Client.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcClientApp/src/main/java/grpcclientapp/EvenNumbersStream.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcClientApp/src/main/java/grpcclientapp/FindPrimesAsyncClient.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcClientApp/target/classes/grpcclientapp/Client$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcClientApp/target/classes/grpcclientapp/Client$2.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcClientApp/target/classes/grpcclientapp/Client.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcClientApp/target/classes/grpcclientapp/EvenNumbersStream.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcClientApp/target/classes/grpcclientapp/FindPrimesAsyncClient$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcClientApp/target/classes/grpcclientapp/FindPrimesAsyncClient.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcClientApp/target/grpcClient-25-1.0-jar-with-dependencies.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcClientApp/target/grpcClient-25-1.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcClientApp/target/maven-archiver/pom.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcClientApp/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcClientApp/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/grpcContract/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/src/main/proto/NumbersServiceContract.proto" beforeDir="false" afterPath="$PROJECT_DIR$/grpcContract/src/main/proto/NumbersServiceContract.proto" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/NumbersServiceContract.proto" beforeDir="false" afterPath="$PROJECT_DIR$/grpcContract/target/classes/NumbersServiceContract.proto" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/grpc-java/servicestubs/NumbersServiceGrpc.java" beforeDir="false" afterPath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/grpc-java/servicestubs/NumbersServiceGrpc.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/grpcContractSlides-25-1.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/maven-archiver/pom.properties" beforeDir="false" afterPath="$PROJECT_DIR$/grpcContract/target/maven-archiver/pom.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/grpcContract/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/grpcContract/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcServerApp/assembly.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcServerApp/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcServerApp/src/main/java/grpcserverapp/GrpcServer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcServerApp/src/main/java/grpcserverapp/NumbersServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcServerApp/src/main/java/grpcserverapp/ShutdownHook.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcServerApp/target/classes/grpcserverapp/GrpcServer.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcServerApp/target/classes/grpcserverapp/NumbersServiceImpl$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcServerApp/target/classes/grpcserverapp/NumbersServiceImpl$2.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcServerApp/target/classes/grpcserverapp/NumbersServiceImpl.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcServerApp/target/classes/grpcserverapp/ShutdownHook.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcServerApp/target/grpcServerApp-25-1.0-jar-with-dependencies.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcServerApp/target/grpcServerApp-25-1.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcServerApp/target/maven-archiver/pom.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcServerApp/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcServerApp/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="CopilotPersistence">
+    <persistenceIdMap>
+      <entry key="_C:/Users/ruben/OneDrive/gRPC-Slides-Parte2" value="3BWpCAXYp5amPVnlHHkjSKsYkZZ" />
+    </persistenceIdMap>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 6
+}</component>
+  <component name="ProjectId" id="3BWpCAXYp5amPVnlHHkjSKsYkZZ" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Maven.grpcContractForum [clean].executor": "Run",
+    "Maven.grpcContractForum [install].executor": "Run",
+    "Maven.grpcContractForum [package].executor": "Run",
+    "Maven.grpcForumClient [clean].executor": "Run",
+    "Maven.grpcForumClient [package].executor": "Run",
+    "Maven.grpcServerForum [clean].executor": "Run",
+    "Maven.grpcServerForum [package].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "master",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/ruben/OneDrive/gRPC-Slides-Parte2",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "configurable.group.appearance",
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RunManager">
+    <configuration default="true" type="com.poratu.idea.plugins.tomcat">
+      <predefined_log_file enabled="true" id="Tomcat Localhost Log" />
+      <predefined_log_file enabled="true" id="Tomcat Access Log" />
+      <predefined_log_file id="Tomcat Catalina Log" />
+      <predefined_log_file id="Tomcat Manager Log" />
+      <predefined_log_file id="Tomcat Host Manager Log" />
+      <option name="catalinaBase" value="" />
+      <option name="contextPath" value="" />
+      <option name="docBase" value="" />
+      <option name="extraClassPath" value="" />
+      <option name="tomcatInfo">
+        <TomcatInfo>
+          <option name="name" value="Apache Tomcat/10.1.40" />
+          <option name="path" value="$PROJECT_DIR$/../../../../Program Files/Apache Software Foundation/Tomcat 10.1" />
+          <option name="version" value="10.1.40.0" />
+        </TomcatInfo>
+      </option>
+      <option name="vmOptions" value="" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-bf35d07a577b-intellij.indexing.shared.core-IU-252.28539.33" />
+        <option value="bundled-js-predefined-d6986cc7102b-a71380e98a7c-JavaScript-IU-252.28539.33" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="19bafa82-e62b-43e5-8fb1-4f252b70f49f" name="Changes" comment="" />
+      <created>1774614551200</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1774614551200</updated>
+      <workItem from="1774614552671" duration="651000" />
+      <workItem from="1774620561295" duration="11319000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="github-copilot-workspace">
+    <instructionFileLocations>
+      <option value=".github/instructions" />
+    </instructionFileLocations>
+    <promptFileLocations>
+      <option value=".github/prompts" />
+    </promptFileLocations>
+  </component>
+</project>
