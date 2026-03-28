@@ -10,82 +10,141 @@ import io.grpc.stub.StreamObserver;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
-public class ForumServiceImpl extends ForumGrpc.ForumImplBase {    // Placeholder implementation for now.
+/**
+ * Implementação do serviço gRPC Forum.
+ * Esta classe gere o estado do servidor, as subscrições e a disseminação de mensagens entre utilizadores.
+ */
+public class ForumServiceImpl extends ForumGrpc.ForumImplBase {
 
-    // Estado: mapa topic -> (username -> StreamObserver)
-    // Estrutura de dados para gerir tópicos e utilizadores subscritos
-    private ConcurrentMap<String, ConcurrentMap<String, StreamObserver<ForumMessage>>> topicsMap = new ConcurrentHashMap<>();
+    /**
+     * Repositório central de tópicos e subscritores.
+     * Estrutura: { Nome_do_Tópico -> { Username -> StreamObserver_para_Notificações } }
+     * Utiliza ConcurrentHashMap para garantir a consistência de dados em ambientes multi-thread (concorrência).
+     */
+    private final ConcurrentMap<String, ConcurrentMap<String, StreamObserver<ForumMessage>>> topicsMap = new ConcurrentHashMap<>();
 
     @Override
-    // Método para subscrever um tópico: adiciona o utilizador ao mapa do tópico
+    /**
+     * Operação: topicSubscribe
+     * Descrição: Estabelece uma subscrição persistente a um tópico específico.
+     * Caso o tópico não exista, este é instanciado automaticamente.
+     */
     public void topicSubscribe(SubscribeUnSubscribe request, StreamObserver<ForumMessage> responseObserver) {
-        // Obtém o nome do tópico do pedido
-        String topico = request.getTopicName();
-        // Obtém o nome do utilizador do pedido
-        String username = request.getUsrName();
+        String topic = request.getTopicName().trim();
+        String username = request.getUsrName().trim();
 
-        // Verifica se o tópico já existe no mapa; se não, cria um novo mapa para utilizadores
-        if (!(topicsMap.containsKey(topico))) {
-            topicsMap.put(topico, new ConcurrentHashMap<>());
-        }
-        // Adiciona o utilizador e o seu StreamObserver ao mapa do tópico
-        topicsMap.get(topico).put(username, responseObserver);
-    }
-
-    @Override
-    // Método para publicar uma mensagem num tópico
-    public void publishMessage(ForumMessage request, StreamObserver<Empty> responseObserver) {
-        String topico = request.getTopicName();
-        String username = request.getFromUser();
-
-        // Obtém o mapa de utilizadores para o tópico
-        ConcurrentMap<String, StreamObserver<ForumMessage>> users = topicsMap.get(topico);
-        // Verifica se o tópico existe e se o utilizador está subscrito
-        if (users == null || !users.containsKey(username)) {
-            // Se não estiver subscrito, envia erro
-            responseObserver.onError(new RuntimeException("User not subscribed to topic"));
+        // Validação de inputs: evita strings vazias ou nulas
+        if (topic.isEmpty() || username.isEmpty()) {
+            responseObserver.onError(io.grpc.Status.INVALID_ARGUMENT
+                    .withDescription("Erro: Nome do tópico e utilizador não podem estar vazios.")
+                    .asRuntimeException());
             return;
         }
-        // Envia a mensagem para todos os outros utilizadores subscritos no tópico
-        for (String user : users.keySet()) {
-            if (!user.equals(username)) {
-                users.get(user).onNext(request);
-            }
+
+        System.out.println("[INFO] Nova tentativa de subscrição: Utilizador [" + username + "] no tópico [" + topic + "]");
+// Verifica se o tópico já existe no mapa; se não, cria um novo mapa para utilizadores
+        if (!(topicsMap.containsKey(topic))) {
+            topicsMap.put(topic, new ConcurrentHashMap<>());
         }
-        // Confirma o envio com Empty
+        // Adiciona o utilizador e o seu StreamObserver ao mapa do tópico
+        topicsMap.get(topic).put(username, responseObserver);
+
+        System.out.println("[SUCCESS] Utilizador [" + username + "] subscrito com sucesso em [" + topic + "]");
+        // Note: responseObserver.onCompleted() não é invocado para manter o stream de servidor aberto
+    }
+
+    @Override
+    /**
+     * Operação: publishMessage
+     * Descrição: Difunde uma mensagem para todos os subscritores de um tópico, excluindo o emissor.
+     * Requisito: O emissor deve estar previamente subscrito no tópico alvo.
+     */
+    public void publishMessage(ForumMessage request, StreamObserver<Empty> responseObserver) {
+        String topic = request.getTopicName().trim();
+        String sender = request.getFromUser().trim();
+
+        System.out.println("[INFO] Publicação recebida de [" + sender + "] para o tópico [" + topic + "]");
+
+        // Recupera o conjunto de subscritores do tópico selecionado
+        ConcurrentMap<String, StreamObserver<ForumMessage>> subscribers = topicsMap.get(topic);
+
+        // Validação de segurança: verifica se o tópico existe e se o remetente é um subscritor ativo
+        if (subscribers == null || !subscribers.containsKey(sender)) {
+            String errorMsg = "Ação negada: O utilizador [" + sender + "] não possui subscrição ativa no tópico [" + topic + "]";
+            System.err.println("[WARNING] " + errorMsg);
+            
+            // Lançamento de erro com status específico de permissão (Forbidden/Permission Denied)
+            responseObserver.onError(io.grpc.Status.PERMISSION_DENIED
+                    .withDescription(errorMsg)
+                    .asRuntimeException());
+            return;
+        }
+
+        // Validação do conteúdo da mensagem
+        if (request.getTxtMsg().trim().isEmpty()) {
+            responseObserver.onError(io.grpc.Status.INVALID_ARGUMENT
+                    .withDescription("Erro: Não é permitido publicar mensagens vazias.")
+                    .asRuntimeException());
+            return;
+        }
+
+        // Iteração sobre os subscritores para encaminhamento da mensagem (Broadcast seletivo)
+        subscribers.forEach((user, observer) -> {
+            if (!user.equals(sender)) {
+                try {
+                    observer.onNext(request);
+                } catch (Exception e) {
+                    // Tratamento de robustez: remove observadores que falharam (e.g., desconexão abrupta do cliente)
+                    System.err.println("[CLEANUP] Falha ao notificar [" + user + "]. Removendo subscritor inativo.");
+                    subscribers.remove(user);
+                }
+            }
+        });
+
+        // Resposta unária de confirmação (Ack)
         responseObserver.onNext(Empty.getDefaultInstance());
         responseObserver.onCompleted();
     }
 
     @Override
-    // Método para cancelar subscrição de um tópico
+    /**
+     * Operação: topicUnSubscribe
+     * Descrição: Finaliza a subscrição de um utilizador a um tópico, removendo-o da estrutura de memória.
+     */
     public void topicUnSubscribe(SubscribeUnSubscribe request, StreamObserver<Empty> responseObserver) {
-        // Obtém o nome do tópico
-        String topico = request.getTopicName();
-        // Obtém o nome do utilizador
+        String topic = request.getTopicName();
         String username = request.getUsrName();
 
-        // Se o tópico existir, remove o utilizador do mapa
-        if (topicsMap.containsKey(topico)) {
-            topicsMap.get(topico).remove(username);
+        System.out.println("[INFO] Pedido de cancelamento de subscrição: [" + username + "] em [" + topic + "]");
+
+        // Remoção segura do utilizador do mapa correspondente ao tópico
+        ConcurrentMap<String, StreamObserver<ForumMessage>> subscribers = topicsMap.get(topic);
+        if (subscribers != null) {
+            subscribers.remove(username);
+            System.out.println("[SUCCESS] Utilizador [" + username + "] removido do tópico [" + topic + "]");
         }
-        // Responde com Empty
+
         responseObserver.onNext(Empty.getDefaultInstance());
         responseObserver.onCompleted();
     }
 
     @Override
-    // Método para obter todos os tópicos existentes
+    /**
+     * Operação: getAllTopics
+     * Descrição: Providencia uma listagem exaustiva de todos os tópicos instanciados no servidor.
+     */
     public void getAllTopics(Empty request, StreamObserver<ExistingTopics> responseObserver) {
-        // Cria um builder para ExistingTopics
+        System.out.println("[INFO] Invocada listagem global de tópicos.");
+        
         ExistingTopics.Builder builder = ExistingTopics.newBuilder();
+        
+        // Agregação dos identificadores de tópicos presentes no mapa de estado
+        topicsMap.keySet().forEach(builder::addTopicName);
 
-        // Adiciona todos os nomes de tópicos ao builder
-        for (String topic : topicsMap.keySet()) {
-            builder.addTopicName(topic);
-        }
-        // Envia a resposta
-        responseObserver.onNext(builder.build());
+        ExistingTopics result = builder.build();
+        System.out.println("[INFO] Retornados " + result.getTopicNameCount() + " tópicos disponíveis.");
+
+        responseObserver.onNext(result);
         responseObserver.onCompleted();
     }
 }

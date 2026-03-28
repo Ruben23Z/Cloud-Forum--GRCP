@@ -55,6 +55,8 @@
                     <protocArtifact>com.google.protobuf:protoc:3.25.5:exe:${os.detected.classifier}</protocArtifact>
                     <pluginId>grpc-java</pluginId>
                     <pluginArtifact>io.grpc:protoc-gen-grpc-java:1.70.0:exe:${os.detected.classifier}</pluginArtifact>
+                    <!-- Tentar evitar o erro de deleção no Windows -->
+                    <checkStaleness>true</checkStaleness>
                 </configuration>
                 <executions>
                     <execution>

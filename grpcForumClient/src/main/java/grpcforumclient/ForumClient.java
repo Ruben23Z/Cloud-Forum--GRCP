@@ -8,238 +8,205 @@ import forum.*;
 
 import java.util.Scanner;
 
+/**
+ * Aplicação Cliente gRPC para o ecossistema Forum.
+ * Permite a interatividade do utilizador com o servidor através de uma interface de consola (CLI).
+ */
 public class ForumClient {
-    // IP do serviço - por padrão localhost (máquina local)
+
+    // Configurações padrão para o endereçamento do serviço (Service Endpoint)
     private static String svcIP = "localhost";
-    // Porta do serviço - por padrão 8000
     private static int svcPort = 8000;
 
-    // Stub bloqueante para chamadas síncronas (espera pela resposta antes de continuar)
+    // Scanner global para reutilização de recursos e facilitar a gestão de entrada
+    private static final Scanner scan = new Scanner(System.in);
+
+    // Abstrações gRPC (Stubs) para comunicação síncrona e assíncrona
     private static ForumGrpc.ForumBlockingStub blockingStub;
-    // Stub assíncrono (não-bloqueante) para chamadas em que se recebe callbacks (continua sem esperar resposta)
     private static ForumGrpc.ForumStub noBlockStub;
 
-    // Método principal - ponto de entrada da aplicação
+    /**
+     * Ponto de entrada da aplicação cliente.
+     */
     public static void main(String[] args) {
+        System.out.println("=====================================================");
+        System.out.println("   ISEL - Computação na Nuvem - gRPC Forum Client    ");
+        System.out.println("=====================================================");
 
         try {
-            // Se forem passados argumentos, usa-os como IP e porta (exemplo: java ForumClient 192.168.1.10 8000)
+            // Processamento de argumentos de linha de comando para definição do IP/Porto
             if (args.length == 2) {
                 svcIP = args[0];
                 svcPort = Integer.parseInt(args[1]);
             }
-            // Mensagem de ligação ao servidor
-            System.out.println("\n Connect to " + svcIP + ":" + svcPort);
 
-            // Cria um canal de comunicação com o servidor gRPC na máquina svcIP e porta svcPort
-            // usePlaintext() significa que não usamos encriptação SSL/TLS (apenas para testes)
+            System.out.println("[INFO] Tentativa de conexão ao endpoint: " + svcIP + ":" + svcPort);
+
+            // Instanciação do canal de comunicação (ManagedChannel)
+            // .usePlaintext() é utilizado para simplificação acadêmica (sem TLS/SSL)
             ManagedChannel channel = ManagedChannelBuilder.forAddress(svcIP, svcPort).usePlaintext().build();
 
-            // Criar stubs a partir do canal:
-            // blockingStub - para operações síncronas (espera pela resposta)
+            // Inicialização dos stubs para invocação de procedimentos remotos
             blockingStub = ForumGrpc.newBlockingStub(channel);
-            // noBlockStub - para operações assíncronas (não espera pela resposta, usa callbacks)
             noBlockStub = ForumGrpc.newStub(channel);
 
-            // Loop infinito do menu até o utilizador escolher sair (opção 99)
+            System.out.println("[SUCCESS] Canal de comunicação estabelecido.");
+
+            // Ciclo de vida da interface de utilizador (Menu interativo)
             while (true) {
                 try {
-                    // Mostra o menu e obtém a escolha do utilizador
                     int option = Menu();
-                    // Executa a operação escolhida
+                    System.out.println("-----------------------------------------------------");
                     switch (option) {
                         case 1:
-                            // Subscreve a um tópico
                             Subscribe();
                             break;
                         case 2:
-                            // Cancela subscrição a um tópico
                             UnSubscribe();
                             break;
                         case 3:
-                            // Publica uma mensagem num tópico
                             Publish();
                             break;
                         case 4:
-                            // Lista todos os tópicos disponíveis
                             listTopics();
                             break;
                         case 99:
-                            // Sai da aplicação
+                            System.out.println("[INFO] Encerrando sessão. Até breve!");
+                            channel.shutdown(); // Encerramento gracioso do canal
                             System.exit(0);
                     }
+                } catch (io.grpc.StatusRuntimeException e) {
+                    // Tratamento específico para erros originados no servidor gRPC (e.g. PERMISSION_DENIED)
+                    System.err.println("[REMOTE ERROR] O servidor recusou a operação: " + e.getStatus().getDescription());
                 } catch (Exception ex) {
-                    // Captura erros na execução das operações
-                    System.out.println("Execution call Error!");
-                    ex.printStackTrace();
+                    System.err.println("[LOCAL ERROR] Falha na execução da operação: " + ex.getMessage());
                 }
             }
         } catch (Exception ex) {
-            // Erro não esperado na inicialização (conexão ao servidor, etc.)
-            System.out.println("Unhandled exception");
+            System.err.println("[CRITICAL] Falha inesperada durante a inicialização do cliente:");
             ex.printStackTrace();
         }
     }
 
-    // Método para subscrever a um tópico
+    /**
+     * Realiza a subscrição num tópico para receção de eventos em tempo real.
+     */
     private static void Subscribe() {
+        System.out.print("Introduza o identificador do tópico: ");
+        String topic = scan.nextLine();
 
-        // Pede ao utilizador o nome do tópico
-        System.out.println("\nEnter topic name?");
-        String topic = new Scanner(System.in).nextLine();
+        System.out.print("Introduza o seu nome de utilizador: ");
+        String username = scan.nextLine();
 
-        // Pede ao utilizador o seu nome de utilizador
-        System.out.println("\nEnter yur username?");
-        String username = new Scanner(System.in).nextLine();
+        System.out.println("[INFO] A aguardar notificações do tópico [" + topic + "]...");
 
-        // Chama o método topicSubscribe no servidor de forma assíncrona (não-bloqueante)
-        // Usa o stub assíncrono (noBlockStub) para receber um stream contínuo de mensagens
-        noBlockStub.topicSubscribe(
-                // Constrói a mensagem SubscribeUnSubscribe com o utilizador e tópico
-                SubscribeUnSubscribe.newBuilder().setUsrName(username).setTopicName(topic).build(),
-                // Define callbacks para processar as mensagens que chegam do servidor
-                new StreamObserver<ForumMessage>() {
-                    @Override
-                    // Chamado sempre que uma mensagem chega do servidor
-                    public void onNext(ForumMessage msg) {
-                        // Imprime a mensagem recebida no formato: utilizador [tópico]: mensagem
-                        System.out.println(msg.getFromUser() + " [" + msg.getTopicName() + "]: " + msg.getTxtMsg());
-                    }
+        // Invocação assíncrona (Stream de servidor)
+        noBlockStub.topicSubscribe(SubscribeUnSubscribe.newBuilder().setUsrName(username).setTopicName(topic).build(), new StreamObserver<ForumMessage>() {
+            @Override
+            public void onNext(ForumMessage msg) {
+                // Formatação de output para mensagens recebidas via broadcast
+                System.out.println("\n[MENSAGEM] " + msg.getFromUser() + " @ " + msg.getTopicName() + " >> " + msg.getTxtMsg());
+                System.out.print("Selecione opção (MENU ativo): "); // Re-prompt visual
+            }
 
-                    @Override
-                    // Chamado se ocorrer um erro durante o stream
-                    public void onError(Throwable throwable) {
-                        // Imprime a mensagem de erro
-                        System.out.println(throwable.getMessage());
-                    }
+            @Override
+            public void onError(Throwable t) {
+                System.err.println("\n[ERROR] Fluxo de subscrição interrompido: " + t.getMessage());
+            }
 
-                    @Override
-                    // Chamado quando o stream de mensagens termina
-                    public void onCompleted() {
-                        System.out.println("Subscription ended");
-                    }
-
-                });
+            @Override
+            public void onCompleted() {
+                System.out.println("\n[INFO] O stream do tópico [" + topic + "] foi finalizado pelo servidor.");
+            }
+        });
     }
 
-    // Método para cancelar subscrição de um tópico
+    /**
+     * Cancela uma subscrição previamente estabelecida.
+     */
     private static void UnSubscribe() {
+        System.out.print("Tópico para cancelar subscrição: ");
+        String topic = scan.nextLine();
 
-        // Pede ao utilizador o nome do tópico
-        System.out.println("\nEnter topic name to unsubscribe?");
-        String topic = new Scanner(System.in).nextLine();
+        System.out.print("Nome de utilizador: ");
+        String username = scan.nextLine();
 
-        // Pede ao utilizador o seu nome de utilizador
-        System.out.println("\nEnter yur username to unsubscribe?");
-        String username = new Scanner(System.in).nextLine();
+        // Invocação síncrona (Bloqueante)
+        blockingStub.topicUnSubscribe(SubscribeUnSubscribe.newBuilder().setUsrName(username).setTopicName(topic).build());
 
-        // Chama o método topicUnSubscribe no servidor de forma síncrona (bloqueante)
-        // Usa o stub bloqueante (blockingStub) e espera pela resposta antes de continuar
-        blockingStub.topicUnSubscribe(
-                // Constrói a mensagem SubscribeUnSubscribe com o utilizador e tópico
-                SubscribeUnSubscribe.newBuilder().setUsrName(username).setTopicName(topic).build());
-
-        // Imprime confirmação de cancelamento de subscrição
-        System.out.println("Unsubscribed from topic: " + topic);
+        System.out.println("[SUCCESS] Subscrição cancelada com sucesso!");
     }
 
-    // Método para publicar uma mensagem num tópico
+    /**
+     * Difunde uma mensagem para os subscritores de um tópico.
+     */
     private static void Publish() {
-        // Pede o nome do tópico onde se vai publicar a mensagem
-        System.out.println("\nEnter topic name to publish?");
-        String topic = new Scanner(System.in).nextLine();
+        System.out.print("Tópico de destino: ");
+        String topic = scan.nextLine();
 
-        // Pede o nome de utilizador que envia a mensagem
-        System.out.println("\nEnter yur username to publish?");
-        String username = new Scanner(System.in).nextLine();
+        System.out.print("Identificação do emissor: ");
+        String username = scan.nextLine();
 
-        // Pede o conteúdo da mensagem a publicar
-        System.out.println("\nEnter message to publish?");
-        String msg = new Scanner(System.in).nextLine();
+        System.out.print("Mensagem a difundir: ");
+        String msgContent = scan.nextLine();
 
-        // Constrói a mensagem ForumMessage com os dados fornecidos
-        // setTopicName() - define o nome do tópico
-        // setFromUser() - define o utilizador que envia
-        // setTxtMsg() - define o texto da mensagem
-        ForumMessage forumMsg = ForumMessage.newBuilder().setTopicName(topic).setFromUser(username).setTxtMsg(msg).build();
+        ForumMessage forumMsg = ForumMessage.newBuilder().setTopicName(topic).setFromUser(username).setTxtMsg(msgContent).build();
 
-        // Chama o método publishMessage no servidor de forma síncrona (bloqueante)
-        // Usa o stub bloqueante (blockingStub) e espera pela resposta antes de continuar
+        // Invocação síncrona: confirmação de sucesso pelo servidor
         blockingStub.publishMessage(forumMsg);
-
-        // Imprime confirmação de envio da mensagem
-        System.out.println("Message published successfully!");
+        System.out.println("[SUCCESS] Conteúdo disseminado com sucesso para o tópico [" + topic + "].");
     }
 
-    // Método para listar todos os tópicos disponíveis no servidor
+    /**
+     * Recupera a listagem exaustiva de tópicos ativos no servidor.
+     */
     private static void listTopics() {
-        // Chama o método getAllTopics no servidor de forma assíncrona (não-bloqueante)
-        // Usa o stub assíncrono (noBlockStub) com um callback para receber a resposta
-        noBlockStub.getAllTopics(
-                // Envia um pedido vazio (Empty) ao servidor
-                Empty.getDefaultInstance(),
-                // Define callbacks para processar a resposta
-                new StreamObserver<ExistingTopics>() {
-                    @Override
-                    // Chamado quando a resposta chega do servidor
-                    public void onNext(ExistingTopics existingTopics) {
-                        // Imprime o cabeçalho da lista de tópicos
-                        System.out.println("Available topics:");
-                        // Itera sobre a lista de nomes de tópicos retornados
-                        for (String topic : existingTopics.getTopicNameList()) {
-                            // Imprime cada nome de tópico com um hífen à frente
-                            System.out.println("- " + topic);
-                        }
-                    }
+        System.out.println("[INFO] A solicitar inventário de tópicos ao servidor...");
 
-                    @Override
-                    // Chamado se ocorrer um erro durante o pedido
-                    public void onError(Throwable t) {
-                        // Imprime a mensagem de erro
-                        System.out.println("Error fetching topics: " + t.getMessage());
-                    }
+        noBlockStub.getAllTopics(Empty.getDefaultInstance(), new StreamObserver<ExistingTopics>() {
+            @Override
+            public void onNext(ExistingTopics existingTopics) {
+                System.out.println("\n--- TÓPICOS DISPONÍVEIS NO ECOSSISTEMA ---");
+                if (existingTopics.getTopicNameList().isEmpty()) {
+                    System.out.println(" (Nenhum tópico instanciado até ao momento) ");
+                } else {
+                    existingTopics.getTopicNameList().forEach(t -> System.out.println(" • " + t));
+                }
+                System.out.println("------------------------------------------");
+            }
 
-                    @Override
-                    // Chamado quando a operação é concluída com sucesso
-                    public void onCompleted() {
-                        // Imprime mensagem de conclusão
-                        System.out.println("All topics listed");
-                    }
-                });
+            @Override
+            public void onError(Throwable t) {
+                System.err.println("[ERROR] Falha na recuperação do inventário: " + t.getMessage());
+            }
+
+            @Override
+            public void onCompleted() {
+                System.out.print("Escolha uma opção: ");
+            }
+        });
     }
 
-
-    // Método para mostrar o menu e obter a opção do utilizador
+    /**
+     * Interface Gráfica de Consola (CLI Menu).
+     */
     private static int Menu() {
-        // Variável para armazenar a opção escolhida
         int op;
-        // Cria um Scanner para ler entrada do utilizador
-        Scanner scan = new Scanner(System.in);
-        // Loop que continua enquanto a opção não for válida
         do {
-            // Imprime uma linha em branco para separação visual
-            System.out.println();
-            // Imprime o título do menu
-            System.out.println("MENU");
-            // Opção 1: Subscrever a um tópico
-            System.out.println(" 1 - subscribe");
-            // Opção 2: Cancelar subscrição de um tópico
-            System.out.println(" 2 - unsubscribe");
-            // Opção 3: Publicar uma mensagem
-            System.out.println(" 3 - publish");
-            // Opção 4: Listar todos os tópicos
-            System.out.println(" 4 - list topics");
-            // Opção 99: Sair da aplicação
-            System.out.println("99 - Exit");
-            // Imprime outra linha em branco
-            System.out.println();
-            // Pede ao utilizador para escolher uma opção
-            System.out.println("Choose an Option?");
-            // Lê a opção inteira introduzida pelo utilizador
-            op = scan.nextInt();
-            // Valida se a opção está entre 1-4 ou é 99
+            System.out.println("\n========= PAINEL DE CONTROLO FORUM =========");
+            System.out.println("  1 | Subscrever Tópico (Receive Mode)      ");
+            System.out.println("  2 | Cancelar Subscrição                   ");
+            System.out.println("  3 | Publicar Conteúdo (Publish Mode)      ");
+            System.out.println("  4 | Listar Inventário de Tópicos          ");
+            System.out.println(" 99 | Encerrar Aplicação                    ");
+            System.out.println("============================================");
+            System.out.print("Selecione a operação pretendida: \n");
+            try {
+                op = Integer.parseInt(scan.nextLine());
+            } catch (Exception e) {
+                op = -1;
+            }
         } while (!((op >= 1 && op <= 4) || op == 99));
-        // Retorna a opção válida
         return op;
     }
 }

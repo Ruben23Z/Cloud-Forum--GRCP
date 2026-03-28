@@ -5,52 +5,202 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="19bafa82-e62b-43e5-8fb1-4f252b70f49f" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/GUIA_PRATICO.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/RESUMO_PARTE1.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcClientApp/assembly.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcClientApp/pom.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcClientApp/src/main/java/grpcclientapp/Client.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcClientApp/src/main/java/grpcclientapp/EvenNumbersStream.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcClientApp/src/main/java/grpcclientapp/FindPrimesAsyncClient.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcClientApp/target/classes/grpcclientapp/Client$1.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcClientApp/target/classes/grpcclientapp/Client$2.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcClientApp/target/classes/grpcclientapp/Client.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcClientApp/target/classes/grpcclientapp/EvenNumbersStream.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcClientApp/target/classes/grpcclientapp/FindPrimesAsyncClient$1.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcClientApp/target/classes/grpcclientapp/FindPrimesAsyncClient.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcClientApp/target/grpcClient-25-1.0-jar-with-dependencies.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcClientApp/target/grpcClient-25-1.0.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcClientApp/target/maven-archiver/pom.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcClientApp/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcClientApp/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/grpcContract/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/grpcContract/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcContract/src/main/proto/NumbersServiceContract.proto" beforeDir="false" afterPath="$PROJECT_DIR$/grpcContract/src/main/proto/NumbersServiceContract.proto" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/NumbersServiceContract.proto" beforeDir="false" afterPath="$PROJECT_DIR$/grpcContract/target/classes/NumbersServiceContract.proto" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/grpc-java/servicestubs/NumbersServiceGrpc.java" beforeDir="false" afterPath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/grpc-java/servicestubs/NumbersServiceGrpc.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcContract/target/grpcContractSlides-25-1.0.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcContract/target/maven-archiver/pom.properties" beforeDir="false" afterPath="$PROJECT_DIR$/grpcContract/target/maven-archiver/pom.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcContract/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/grpcContract/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcContract/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/grpcContract/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcServerApp/assembly.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcServerApp/pom.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcServerApp/src/main/java/grpcserverapp/GrpcServer.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcServerApp/src/main/java/grpcserverapp/NumbersServiceImpl.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcServerApp/src/main/java/grpcserverapp/ShutdownHook.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcServerApp/target/classes/grpcserverapp/GrpcServer.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcServerApp/target/classes/grpcserverapp/NumbersServiceImpl$1.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcServerApp/target/classes/grpcserverapp/NumbersServiceImpl$2.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcServerApp/target/classes/grpcserverapp/NumbersServiceImpl.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcServerApp/target/classes/grpcserverapp/ShutdownHook.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcServerApp/target/grpcServerApp-25-1.0-jar-with-dependencies.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcServerApp/target/grpcServerApp-25-1.0.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcServerApp/target/maven-archiver/pom.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcServerApp/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpcServerApp/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/ForumServiceContract.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/NumbersServiceContract.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/ExistingTopics$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/ExistingTopics$Builder.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/ExistingTopics.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/ExistingTopicsOrBuilder.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/ForumGrpc$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/ForumGrpc$2.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/ForumGrpc$3.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/ForumGrpc$4.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/ForumGrpc$AsyncService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/ForumGrpc$ForumBaseDescriptorSupplier.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/ForumGrpc$ForumBlockingStub.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/ForumGrpc$ForumBlockingV2Stub.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/ForumGrpc$ForumFileDescriptorSupplier.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/ForumGrpc$ForumFutureStub.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/ForumGrpc$ForumImplBase.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/ForumGrpc$ForumMethodDescriptorSupplier.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/ForumGrpc$ForumStub.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/ForumGrpc$MethodHandlers.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/ForumGrpc.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/ForumMessage$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/ForumMessage$Builder.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/ForumMessage.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/ForumMessageOrBuilder.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/ForumServiceContract.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/SubscribeUnSubscribe$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/SubscribeUnSubscribe$Builder.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/SubscribeUnSubscribe.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/forum/SubscribeUnSubscribeOrBuilder.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/AddOperands$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/AddOperands$Builder.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/AddOperands.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/AddOperandsOrBuilder.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/AddResult$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/AddResult$Builder.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/AddResult.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/AddResultOrBuilder.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/IntNumber$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/IntNumber$Builder.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/IntNumber.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/IntNumberOrBuilder.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/IntervalNumbers$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/IntervalNumbers$Builder.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/IntervalNumbers.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/IntervalNumbersOrBuilder.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/NumbersServiceContract.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/NumbersServiceGrpc$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/NumbersServiceGrpc$2.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/NumbersServiceGrpc$3.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/NumbersServiceGrpc$4.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/NumbersServiceGrpc$AsyncService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/NumbersServiceGrpc$MethodHandlers.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/NumbersServiceGrpc$NumbersServiceBaseDescriptorSupplier.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/NumbersServiceGrpc$NumbersServiceBlockingStub.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/NumbersServiceGrpc$NumbersServiceBlockingV2Stub.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/NumbersServiceGrpc$NumbersServiceFileDescriptorSupplier.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/NumbersServiceGrpc$NumbersServiceFutureStub.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/NumbersServiceGrpc$NumbersServiceImplBase.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/NumbersServiceGrpc$NumbersServiceMethodDescriptorSupplier.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/NumbersServiceGrpc$NumbersServiceStub.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/NumbersServiceGrpc.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/ProtoVoid$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/ProtoVoid$Builder.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/ProtoVoid.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/ProtoVoidOrBuilder.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/TextMessage$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/TextMessage$Builder.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/TextMessage.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/classes/servicestubs/TextMessageOrBuilder.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/grpc-java/forum/ForumGrpc.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/grpc-java/servicestubs/NumbersServiceGrpc.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/java/forum/ExistingTopics.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/java/forum/ExistingTopicsOrBuilder.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/java/forum/ForumMessage.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/java/forum/ForumMessageOrBuilder.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/java/forum/ForumServiceContract.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/java/forum/SubscribeUnSubscribe.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/java/forum/SubscribeUnSubscribeOrBuilder.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/java/servicestubs/AddOperands.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/java/servicestubs/AddOperandsOrBuilder.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/java/servicestubs/AddResult.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/java/servicestubs/AddResultOrBuilder.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/java/servicestubs/IntNumber.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/java/servicestubs/IntNumberOrBuilder.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/java/servicestubs/IntervalNumbers.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/java/servicestubs/IntervalNumbersOrBuilder.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/java/servicestubs/NumbersServiceContract.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/java/servicestubs/ProtoVoid.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/java/servicestubs/ProtoVoidOrBuilder.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/java/servicestubs/TextMessage.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/generated-sources/protobuf/java/servicestubs/TextMessageOrBuilder.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/grpcContractForum-1.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/maven-archiver/pom.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/annotations.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/auth.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/backend.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/billing.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/client.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/config_change.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/consumer.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/context.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/control.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/distribution.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/documentation.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/endpoint.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/error_reason.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/field_behavior.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/field_info.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/http.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/httpbody.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/label.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/launch_stage.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/log.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/logging.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/metric.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/monitored_resource.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/monitoring.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/policy.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/quota.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/resource.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/routing.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/service.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/source_info.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/system_parameter.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/usage.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/api/visibility.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/apps/card/v1/card.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/cloud/audit/audit_log.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/cloud/extended_operations.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/cloud/location/locations.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/geo/type/viewport.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/logging/type/http_request.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/logging/type/log_severity.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/longrunning/operations.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/rpc/code.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/rpc/context/attribute_context.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/rpc/context/audit_context.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/rpc/error_details.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/rpc/status.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/shopping/type/types.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/type/calendar_period.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/type/color.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/type/date.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/type/datetime.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/type/dayofweek.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/type/decimal.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/type/expr.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/type/fraction.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/type/interval.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/type/latlng.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/type/localized_text.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/type/money.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/type/month.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/type/phone_number.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/type/postal_address.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/type/quaternion.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/54ec09e5e2f829e3e427574ef2c7a3bb/google/type/timeofday.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/79082c478af4a5c7fbb7b2f6ea65092e/google/protobuf/any.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/79082c478af4a5c7fbb7b2f6ea65092e/google/protobuf/api.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/79082c478af4a5c7fbb7b2f6ea65092e/google/protobuf/descriptor.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/79082c478af4a5c7fbb7b2f6ea65092e/google/protobuf/duration.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/79082c478af4a5c7fbb7b2f6ea65092e/google/protobuf/empty.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/79082c478af4a5c7fbb7b2f6ea65092e/google/protobuf/field_mask.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/79082c478af4a5c7fbb7b2f6ea65092e/google/protobuf/source_context.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/79082c478af4a5c7fbb7b2f6ea65092e/google/protobuf/struct.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/79082c478af4a5c7fbb7b2f6ea65092e/google/protobuf/timestamp.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/79082c478af4a5c7fbb7b2f6ea65092e/google/protobuf/type.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-dependencies/79082c478af4a5c7fbb7b2f6ea65092e/google/protobuf/wrappers.proto" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-plugins/protoc-3.25.5-windows-x86_64.exe" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcContract/target/protoc-plugins/protoc-gen-grpc-java-1.70.0-windows-x86_64.exe" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcForumClient/assembly.xml" beforeDir="false" afterPath="$PROJECT_DIR$/grpcForumClient/assembly.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcForumClient/src/main/java/grpcforumclient/ForumClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/grpcForumClient/src/main/java/grpcforumclient/ForumClient.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcForumClient/target/classes/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcForumClient/target/classes/grpcforumclient/ForumClient.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcForumClient/target/grpcForumClient-1.0-jar-with-dependencies.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcForumClient/target/grpcForumClient-1.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcForumClient/target/maven-archiver/pom.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcForumClient/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcForumClient/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcForumServer/assembly.xml" beforeDir="false" afterPath="$PROJECT_DIR$/grpcForumServer/assembly.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcForumServer/src/main/java/grpcforumserver/ForumServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/grpcForumServer/src/main/java/grpcforumserver/ForumServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcForumServer/src/main/java/grpcforumserver/GrpcForumServer.java" beforeDir="false" afterPath="$PROJECT_DIR$/grpcForumServer/src/main/java/grpcforumserver/GrpcForumServer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcForumServer/target/classes/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcForumServer/target/classes/grpcforumserver/ForumServiceImpl.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcForumServer/target/classes/grpcforumserver/GrpcForumServer.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcForumServer/target/grpcServerForum-1.0-jar-with-dependencies.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcForumServer/target/grpcServerForum-1.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcForumServer/target/maven-archiver/pom.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcForumServer/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpcForumServer/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -65,6 +215,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Ruben23Z&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/Ruben23Z/Cloud-Forum--GRCP.git",
+    "accountId": "bfab1d46-1e91-46c6-a8bb-be352d522681"
+  }
+}]]></component>
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
   &quot;associatedIndex&quot;: 6
@@ -74,36 +236,37 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Maven.grpcContractForum [clean].executor": "Run",
-    "Maven.grpcContractForum [install].executor": "Run",
-    "Maven.grpcContractForum [package].executor": "Run",
-    "Maven.grpcForumClient [clean].executor": "Run",
-    "Maven.grpcForumClient [package].executor": "Run",
-    "Maven.grpcServerForum [clean].executor": "Run",
-    "Maven.grpcServerForum [package].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "master",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/ruben/OneDrive/gRPC-Slides-Parte2",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0",
-    "settings.editor.selected.configurable": "configurable.group.appearance",
-    "to.speed.mode.migration.done": "true",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Maven.grpcContractForum [clean].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.grpcContractForum [install].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.grpcContractForum [package].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.grpcForumClient [clean].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.grpcForumClient [package].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.grpcServerForum [clean].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.grpcServerForum [package].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/ruben/OneDrive/gRPC-Slides-Parte2&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;configurable.group.appearance&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration default="true" type="com.poratu.idea.plugins.tomcat">
       <predefined_log_file enabled="true" id="Tomcat Localhost Log" />
@@ -144,7 +307,9 @@
       <option name="presentableId" value="Default" />
       <updated>1774614551200</updated>
       <workItem from="1774614552671" duration="651000" />
-      <workItem from="1774620561295" duration="11319000" />
+      <workItem from="1774620561295" duration="12246000" />
+      <workItem from="1774711639624" duration="2765000" />
+      <workItem from="1774717351500" duration="2726000" />
     </task>
     <servers />
   </component>
