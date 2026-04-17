@@ -1,11 +1,22 @@
 package grpcforumclient;
 
+import com.google.cloud.ReadChannel;
 import com.google.protobuf.Empty;
 import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;
 import io.grpc.stub.StreamObserver;
 import forum.*;
 
+import com.google.cloud.storage.*;
+
+import java.io.IOException;
+import java.io.PrintStream;
+import java.nio.ByteBuffer;
+import java.nio.channels.Channels;
+import java.nio.channels.WritableByteChannel;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Scanner;
 
 /**
@@ -24,11 +35,13 @@ public class ForumClient {
     // Abstrações gRPC (Stubs) para comunicação síncrona e assíncrona
     private static ForumGrpc.ForumBlockingStub blockingStub;
     private static ForumGrpc.ForumStub noBlockStub;
+    private static Storage storage;
 
     /**
      * Ponto de entrada da aplicação cliente.
      */
     public static void main(String[] args) {
+
         System.out.println("=====================================================");
         System.out.println("   ISEL - Computação na Nuvem - gRPC Forum Client    ");
         System.out.println("=====================================================");
@@ -49,6 +62,7 @@ public class ForumClient {
             // Inicialização dos stubs para invocação de procedimentos remotos
             blockingStub = ForumGrpc.newBlockingStub(channel);
             noBlockStub = ForumGrpc.newStub(channel);
+            storage = StorageOptions.getDefaultInstance().getService();
 
             System.out.println("[SUCCESS] Canal de comunicação estabelecido.");
 
@@ -88,6 +102,7 @@ public class ForumClient {
         }
     }
 
+
     /**
      * Realiza a subscrição num tópico para receção de eventos em tempo real.
      */
@@ -105,8 +120,28 @@ public class ForumClient {
             @Override
             public void onNext(ForumMessage msg) {
                 // Formatação de output para mensagens recebidas via broadcast
-                System.out.println("\n[MENSAGEM] " + msg.getFromUser() + " @ " + msg.getTopicName() + " >> " + msg.getTxtMsg());
-                System.out.print("Selecione opção (MENU ativo): "); // Re-prompt visual
+                if (msg.getTxtMsg().contains(";")) {
+                    String[] separado = msg.getTxtMsg().split(";", 3);
+                    if (separado.length == 3) {
+                        String msgContent1 = separado[0];
+                        String bucketNameMsg = separado[1];
+                        String blobNameMsg = separado[2];
+                        System.out.println("[MENSAGEM] " + msg.getFromUser() + " >> " + msgContent1);
+                        try {
+                            downloadBlobFromBucket(bucketNameMsg, blobNameMsg);
+                            System.out.println("[DOWNLOAD] " + blobNameMsg + " foi guardado");
+                            System.out.print("Selecione opção (MENU ativo): ");
+                        } catch (IOException e) {
+                            throw new RuntimeException(e);
+                        }
+                    } else {
+                        System.out.println("[AVISO] Estrutura de mensagem inválida.");
+                        return;
+                    }
+                } else {
+                    System.out.println("\n[MENSAGEM] " + msg.getFromUser() + " @ " + msg.getTopicName() + " >> " + msg.getTxtMsg());
+                    System.out.print("Selecione opção (MENU ativo): "); // Re-prompt visual
+                }
             }
 
             @Override
@@ -120,6 +155,7 @@ public class ForumClient {
             }
         });
     }
+
 
     /**
      * Cancela uma subscrição previamente estabelecida.
@@ -149,6 +185,17 @@ public class ForumClient {
 
         System.out.print("Mensagem a difundir: ");
         String msgContent = scan.nextLine();
+
+        System.out.print("Quer anexar ficheiro? (sim/nao): ");
+        String fileAnexo = scan.nextLine();
+        if (fileAnexo.toLowerCase().equals("sim")) {
+            System.out.print("Nome do bucket: ");
+            String bucket = scan.nextLine();
+            System.out.print("Nome do blob: ");
+            String blob = scan.nextLine();
+
+            msgContent = msgContent + ";" + bucket + ";" + blob;
+        }
 
         ForumMessage forumMsg = ForumMessage.newBuilder().setTopicName(topic).setFromUser(username).setTxtMsg(msgContent).build();
 
@@ -208,6 +255,52 @@ public class ForumClient {
             }
         } while (!((op >= 1 && op <= 4) || op == 99));
         return op;
+    }
+
+    public static void downloadBlobFromBucket(String bucketNameMsg, String blobNameMsg) throws IOException {
+
+        // Obter caminho da pasta do utilizador (ex: C:\Users\ruben)
+        String userHome = System.getProperty("user.home");
+
+        // Definir caminho para Downloads
+        Path downloadTo = Paths.get(userHome, "Downloads", blobNameMsg);
+
+        System.out.println("Download para: " + downloadTo);
+
+        BlobId blobId = BlobId.of(bucketNameMsg, blobNameMsg);
+        Blob blob = storage.get(blobId);
+
+        if (blob == null) {
+            System.out.println("No such Blob exists !");
+            return;
+        }
+
+        // Garantir que a pasta existe
+        Files.createDirectories(downloadTo.getParent());
+
+        PrintStream writeTo = new PrintStream(Files.newOutputStream(downloadTo));
+
+        if (blob.getSize() < 1_000_000) {
+            // Blob pequeno → leitura direta
+            byte[] content = blob.getContent();
+            writeTo.write(content);
+        } else {
+            // Blob grande → leitura por chunks
+            try (ReadChannel reader = blob.reader()) {
+                WritableByteChannel channel = Channels.newChannel(writeTo);
+                ByteBuffer bytes = ByteBuffer.allocate(64 * 1024);
+
+                while (reader.read(bytes) > 0) {
+                    bytes.flip();
+                    channel.write(bytes);
+                    bytes.clear();
+                }
+            }
+        }
+
+        writeTo.close();
+
+        System.out.println("Blob " + blobNameMsg + " downloaded to " + downloadTo);
     }
 }
 

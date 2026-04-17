@@ -96,7 +96,8 @@ public class ForumServiceImpl extends ForumGrpc.ForumImplBase {
                 } catch (Exception e) {
                     // Tratamento de robustez: remove observadores que falharam (e.g., desconexão abrupta do cliente)
                     System.err.println("[CLEANUP] Falha ao notificar [" + user + "]. Removendo subscritor inativo.");
-                    subscribers.remove(user);
+                    subscribers.remove(user); // remover a posteriori
+
                 }
             }
         });
@@ -106,22 +107,28 @@ public class ForumServiceImpl extends ForumGrpc.ForumImplBase {
         responseObserver.onCompleted();
     }
 
+
     @Override
     /**
      * Operação: topicUnSubscribe
      * Descrição: Finaliza a subscrição de um utilizador a um tópico, removendo-o da estrutura de memória.
      */
     public void topicUnSubscribe(SubscribeUnSubscribe request, StreamObserver<Empty> responseObserver) {
-        String topic = request.getTopicName();
-        String username = request.getUsrName();
+        String topic = request.getTopicName().trim();
+        String username = request.getUsrName().trim();
 
         System.out.println("[INFO] Pedido de cancelamento de subscrição: [" + username + "] em [" + topic + "]");
 
         // Remoção segura do utilizador do mapa correspondente ao tópico
         ConcurrentMap<String, StreamObserver<ForumMessage>> subscribers = topicsMap.get(topic);
         if (subscribers != null) {
-            subscribers.remove(username);
-            System.out.println("[SUCCESS] Utilizador [" + username + "] removido do tópico [" + topic + "]");
+            StreamObserver<ForumMessage> removedObserver = subscribers.remove(username);
+            if (removedObserver != null) {
+                removedObserver.onCompleted();
+                System.out.println("[SUCCESS] Utilizador [" + username + "] removido do tópico [" + topic + "] e stream encerrada.");
+            } else {
+                System.out.println("[WARNING] Utilizador [" + username + "] não encontrado no tópico [" + topic + "].");
+            }
         }
 
         responseObserver.onNext(Empty.getDefaultInstance());
