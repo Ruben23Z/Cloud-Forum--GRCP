@@ -1,56 +1,54 @@
-# gRPC Forum — Plataforma de Mensagens Distribuídas em Tempo Real
+# gRPC Forum — Distributed Real-Time Messaging Platform
 
-Sistema de fórum distribuído baseado em comunicação assíncrona, desenvolvido com gRPC para explorar padrões de streaming e integração com infraestrutura cloud.
-
----
-
-## Contexto e Motivação
-
-Este projeto foi desenvolvido no âmbito da unidade curricular de **Computação na Nuvem** do curso de Engenharia Informática e Multimédia no **Instituto Superior de Engenharia de Lisboa (ISEL)**.
-
-O desafio central consistia em desenhar e implementar um sistema de comunicação distribuído capaz de suportar múltiplos utilizadores em simultâneo, com entrega de mensagens em tempo real e integração com serviços de armazenamento na nuvem. A escolha do gRPC como protocolo de comunicação permitiu explorar alternativas ao REST convencional, particularmente no que diz respeito a streams bidirecionais e contratos de serviço tipados definidos via Protocol Buffers.
+> A distributed forum system built on asynchronous communication, using gRPC to explore streaming patterns and cloud infrastructure integration.
 
 ---
 
-## Principais Funcionalidades
+## Context
 
-- **Subscrição a tópicos em tempo real** — Os utilizadores subscrevem tópicos e recebem mensagens instantaneamente através de um stream persistente de servidor.
-- **Publicação de mensagens** — Qualquer subscritor ativo pode difundir mensagens para todos os restantes membros do tópico.
-- **Gestão de tópicos** — O servidor cria tópicos dinamicamente e disponibiliza a sua listagem a qualquer momento.
-- **Cancelamento de subscrição** — Os utilizadores podem sair de um tópico de forma controlada, com encerramento limpo do stream associado.
-- **Partilha de ficheiros via Google Cloud Storage** — As mensagens podem incluir referências a ficheiros armazenados na nuvem, sendo estes automaticamente descarregados pelo cliente receptor.
-- **Controlo de acesso por tópico** — Apenas utilizadores com subscrição ativa num tópico podem publicar mensagens no mesmo.
+Developed for the **Cloud Computing** course in the Computer Engineering and Multimedia degree at **ISEL — Instituto Superior de Engenharia de Lisboa**.
+
+The core challenge was designing a distributed communication system supporting multiple concurrent users with real-time message delivery and cloud storage integration. Using gRPC as the communication protocol allowed exploring alternatives to conventional REST, particularly around bidirectional streams and strongly-typed service contracts defined via Protocol Buffers.
 
 ---
 
-## Tecnologias Empregues
+## Features
+
+- **Real-time topic subscriptions** — users subscribe to topics and receive messages instantly via a persistent server-side stream
+- **Message broadcasting** — any active subscriber can publish messages to all other members of a topic
+- **Dynamic topic management** — the server creates topics on demand and exposes a listing at any time
+- **Controlled unsubscription** — users can leave a topic gracefully, with clean stream teardown
+- **File sharing via Google Cloud Storage** — messages can reference cloud-stored files, automatically downloaded by the receiving client
+- **Per-topic access control** — only users with an active subscription to a topic can publish to it
+
+---
+
+## Technologies
 
 - **Java 25**
-- **gRPC** (Google Remote Procedure Call)
+- **gRPC** — Google Remote Procedure Call
 - **Protocol Buffers (proto3)**
 - **Google Cloud Storage SDK**
-- **Maven** (gestão de dependências e build)
+- **Maven** — dependency management and build
 
 ---
 
-## Arquitetura
+## Architecture
 
-O projeto está organizado em três módulos Maven independentes:
+Three independent Maven modules:
 
-| Módulo | Responsabilidade |
+| Module | Responsibility |
 |---|---|
-| `grpcContract` | Define o contrato do serviço em Protobuf e gera os stubs Java |
-| `grpcForumServer` | Implementa a lógica do servidor e gere o estado das subscrições |
-| `grpcForumClient` | Interface de linha de comandos para interação do utilizador |
+| `grpcContract` | Defines the service contract in Protobuf and generates Java stubs |
+| `grpcForumServer` | Implements server logic and manages subscription state |
+| `grpcForumClient` | CLI interface for user interaction |
 
 ---
 
-## Impacto e Aprendizagem
+## What I Learned
 
-Este projeto consolidou competências práticas em várias áreas relevantes para o desenvolvimento de sistemas distribuídos modernos:
-
-- **Comunicação assíncrona** — Implementação concreta de streams de servidor e gestão do ciclo de vida de observadores em ambiente multi-cliente.
-- **Concorrência segura** — Utilização de estruturas de dados thread-safe (`ConcurrentHashMap`) para gerir estado partilhado sem condições de corrida.
-- **Integração cloud** — Ligação funcional com o Google Cloud Storage para transferência de ficheiros binários de dimensão arbitrária.
-- **Definição de contratos de API** — Experiência com Protocol Buffers como alternativa fortemente tipada e eficiente ao JSON/REST para comunicação entre serviços.
-- **Resiliência e tratamento de erros** — Gestão de falhas de rede, desconexões abruptas de clientes e propagação de erros com códigos de status gRPC semanticamente corretos.
+- **Asynchronous communication** — concrete implementation of server-side streams and observer lifecycle management in a multi-client environment
+- **Thread-safe concurrency** — using `ConcurrentHashMap` to manage shared state without race conditions
+- **Cloud integration** — functional connection to Google Cloud Storage for binary file transfer of arbitrary size
+- **API contract design** — Protocol Buffers as a strongly-typed, efficient alternative to JSON/REST for inter-service communication
+- **Resilience and error handling** — managing network failures, abrupt client disconnections, and error propagation with semantically correct gRPC status codes
